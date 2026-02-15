@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DORK-HUNTER | Security Search Command</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300f2ff;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23a855f7;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='45' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Cpath d='M30 30 L70 30 L70 70 L30 70 Z' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M40 40 L60 60 M60 40 L40 60' stroke='url(%23g)' stroke-width='4'/%3E%3C/svg%3E">
+</head>
+
+<body>
+    <div class="scanline"></div>
+
+    <!-- Navigation Sidebar -->
+    <aside class="sidebar">
+        <div style="padding: 0 2.5rem 2.5rem 2.5rem; text-align: center;">
+            <div style="margin-bottom: 20px;">
+                <svg width="60" height="60" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00f2ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="48" fill="none" stroke="url(#logoGrad)" stroke-width="2" />
+                    <path d="M30 35 L50 25 L70 35 L70 65 L50 75 L30 65 Z" fill="none" stroke="url(#logoGrad)"
+                        stroke-width="3" />
+                    <text x="50" y="60" font-family="Outfit" font-size="24" font-weight="900" fill="url(#logoGrad)"
+                        text-anchor="middle">DH</text>
+                </svg>
+            </div>
+            <div
+                style="font-weight: 900; font-size: 1.25rem; color: var(--accent-cyan); letter-spacing: 3px; text-shadow: 0 0 10px var(--accent-glow);">
+                PHANTOM_RECON</div>
+            <div class="blinker" style="font-size: 0.6rem; letter-spacing: 2px;">STATUS: STEALTH_ACTIVE</div>
+        </div>
+        <nav>
+            <a class="nav-item active" onclick="switchSideTab('hunt', this)">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                Find Anything
+            </a>
+            <a class="nav-item" onclick="switchSideTab('godview', this)">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 7m0 10V7m0 0L9 4">
+                    </path>
+                </svg>
+                Website Map
+            </a>
+            <a class="nav-item" onclick="switchSideTab('elite', this)">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M11 4a2 2 0 114 0v1a2 2 0 002 2h3a2 2 0 012 2v1a2 2 0 01-2 2h-1a2 2 0 00-2 2v3a2 2 0 01-2 2h-1a2 2 0 01-2-2v-1a2 2 0 00-2-2H5a2 2 0 01-2-2v-1a2 2 0 012-2h1a2 2 0 002-2V7a2 2 0 012-2h3a2 2 0 002-2V4z">
+                    </path>
+                </svg>
+                Power Tools
+            </a>
+            <a class="nav-item" onclick="switchSideTab('history', this)">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Past Reports
+            </a>
+        </nav>
+
+        <div style="margin-top: auto; padding: 2rem;">
+        </div>
+    </aside>
+
+    <main class="content-wrapper">
+        <header class="fade-in">
+            <div style="width: 50%;">
+                <h1 class="typing" style="color: var(--accent-cyan); letter-spacing: -1px;">Dork Hunter</h1>
+                <p class="subtitle" style="font-family: 'Fira Code', monospace; color: var(--text-dim);">PROTOCOL:
+                    GHOST_RECON // TARGET_ACQUISITION_READY</p>
+            </div>
+            <!-- World Map Widget -->
+            <div class="map-card" style="width: 350px;">
+                <div class="map-point" style="top: 25%; left: 30%;"></div>
+                <div class="map-point" style="top: 45%; left: 65%;"></div>
+                <div class="map-point" style="top: 65%; left: 45%;"></div>
+            </div>
+        </header>
+
+        <div style="margin-bottom: 4rem;"></div>
+
+        <div class="dashboard-grid fade-in">
+            <!-- Left Panel: Target Settings -->
+            <div id="huntSection" class="tab-content active">
+                <div class="card" style="border-top: 2px solid var(--accent-cyan);">
+                    <div
+                        style="margin-bottom: 2rem; font-weight: 800; text-transform: uppercase; color: var(--accent-cyan); font-size: 0.8rem; letter-spacing: 2px;">
+                        Search Parameters</div>
+                    <div class="input-group">
+                        <div class="field">
+                            <label>Enter Website to Scan</label>
+                            <div class="target-field">
+                                <input type="text" id="target" placeholder="e.g. apple.com" value="apple.com">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>AI API Key</label>
+                            <input type="password" id="api_key" placeholder="Enter Gemini Key here">
+                        </div>
+                        <button class="btn" id="scanBtn" onclick="runScan()">Start Search Scan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Map -->
+            <div id="godviewSection" class="tab-content">
+                <div class="card">
+                    <div style="margin-bottom: 1.5rem; color: var(--accent-cyan); font-weight: 800; font-size: 0.8rem;">
+                        WEBSITE_ARCHITECTURE_MAPPING</div>
+                    <div class="map-container" id="attackMap" style="min-height: 450px; background: rgba(0,0,0,0.5);">
+                        <div
+                            style="text-align: center; padding-top: 151px; color: var(--text-dim); font-family: 'Fira Code', monospace;">
+                            [AWAITING_INPUT] Select 'Hidden Pages' to build map.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Tools -->
+            <div id="eliteSection" class="tab-content">
+                <div style="display: flex; flex-direction: column; gap: 2rem;">
+                    <div class="card">
+                        <div
+                            style="color: var(--accent-cyan); font-weight: 800; font-size: 0.8rem; margin-bottom: 1rem;">
+                            FILE_METADATA_EXTRACTOR</div>
+                        <div class="input-group">
+                            <input type="text" id="metaUrl" placeholder="Direct link to a PDF or JPG">
+                            <button class="btn" style="padding: 0.75rem" onclick="ripMetadata()">Read File
+                                Details</button>
+                        </div>
+                        <div id="metaResults"
+                            style="margin-top: 1rem; font-family: 'Fira Code', monospace; color: #22c55e; font-size: 0.8rem;">
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div
+                            style="color: var(--accent-cyan); font-weight: 800; font-size: 0.8rem; margin-bottom: 1rem;">
+                            CLOUD_STORAGE_PRIVACY_CHECK</div>
+                        <div class="input-group">
+                            <input type="text" id="bucketUrl" placeholder="Cloud Storage Link">
+                            <button class="btn" style="padding: 0.75rem" onclick="checkBucket()">Verify Privacy</button>
+                        </div>
+                        <div id="bucketResults" style="margin-top: 1rem;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History -->
+            <div id="historySection" class="tab-content">
+                <div class="card" id="historyList">
+                    <div style="color: var(--text-dim); font-family: 'Fira Code', monospace;">[ARCHIVE_EMPTY] No reports
+                        saved yet.</div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Findings & Logger -->
+            <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+                <div class="hud-card card-results" style="min-height: 450px;">
+                    <div class="hud-card-inner card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                            <span
+                                style="color: var(--accent-green); font-weight: 700; font-size: 0.8rem;">DISCOVERED_OUTPUT_STREAM</span>
+                            <button class="btn-small-blue"
+                                style="background: var(--accent-green); color: #000; border:none;"
+                                onclick="downloadReport()">SAVE_AS_PDF</button>
+                        </div>
+                        <div id="resultsGrid" class="results-grid"
+                            style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+                            <div
+                                style="color: var(--text-dim); text-align: center; font-family: 'Fira Code', monospace; margin-top: 100px;">
+                                SYSTEM_IDLE: Select Target.</div>
+                        </div>
+                    </div>
+
+                    <!-- Live Log Widget -->
+                    <div id="liveLog" class="card"
+                        style="display: none; border-color: rgba(0, 242, 255, 0.4); background: rgba(0,0,0,0.9);">
+                        <div
+                            style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--accent-cyan); font-weight: 800; font-size: 0.75rem;">
+                            <span>COMMAND_EXECUTION_STREAM</span>
+                            <span onclick="this.parentElement.parentElement.style.display='none'"
+                                style="cursor: pointer;">[X]</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 2rem;">
+                            <div class="progress-ring">
+                                <svg width="100" height="100">
+                                    <circle cx="50" cy="50" r="40"></circle>
+                                    <circle id="logProgressCircle" class="progress" cx="50" cy="50" r="40"
+                                        style="stroke-dashoffset: 251.2;"></circle>
+                                </svg>
+                                <div style="position: absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-weight: 800; font-size: 0.8rem;"
+                                    id="progressText">0%</div>
+                            </div>
+                            <div class="log-content" id="logText">
+                                Waking up AI BRAIN...<br>Scanning target URL...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </main>
+
+    <script>
+        let currentDorks = [];
+        let sessionTarget = '';
+
+        window.onload = checkTorStatus;
+
+        async function checkTorStatus() {
+            try {
+                const res = await fetch('/tor-status').then(r => r.json());
+                const statusDiv = document.getElementById('torStatus');
+                statusDiv.innerHTML = `IP: <span style="color: ${res.proxied ? 'var(--accent-cyan)' : '#ff4d4d'}">${res.tor_ip}</span>`;
+            } catch (e) { document.getElementById('torStatus').innerText = "IP: Offline"; }
+        }
+
+        async function rotateIdentity() {
+            const btn = document.getElementById('rotateBtn');
+            const originalText = btn.innerText;
+            btn.innerText = 'ROTATING...';
+            btn.disabled = true;
+            try {
+                await fetch('/refresh-identity', { method: 'POST' });
+                setTimeout(async () => {
+                    await checkTorStatus();
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }, 3000);
+            } catch (e) {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        function switchSideTab(tabId, el) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById(tabId + 'Section').classList.add('active');
+            if (tabId === 'history') loadHistory();
+        }
+
+        async function runScan() {
+            const target = document.getElementById('target').value.trim();
+            const category = 'all';
+            const engine = 'google';
+            const api_key = document.getElementById('api_key').value;
+
+            if (!target) return alert("Please enter a website name.");
+            sessionTarget = target;
+
+            // Start Live Log
+            const logBox = document.getElementById('liveLog');
+            const logText = document.getElementById('logText');
+            const progRing = document.getElementById('logProgressCircle');
+            const progText = document.getElementById('progressText');
+            logBox.style.display = 'block';
+            logText.innerHTML = `Acquiring: ${target}...<br>Analyzing website structure...`;
+
+            const btn = document.getElementById('scanBtn');
+            btn.innerHTML = 'RUNNING SCAN...';
+            btn.disabled = true;
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress > 98) progress = 98;
+                const offset = 251.2 - (251.2 * progress / 100);
+                progRing.style.strokeDashoffset = offset;
+                progText.innerText = Math.floor(progress) + '%';
+            }, 600);
+
+            try {
+                const res = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ target, category, engine, api_key })
+                }).then(r => r.json());
+
+                currentDorks = res.results;
+                displayResults();
+                saveToHistory(target, category);
+
+                clearInterval(interval);
+                progRing.style.strokeDashoffset = 0;
+                progText.innerText = 'DONE';
+                logText.innerHTML = `<span style="color:#00ff00">Scan Finished!</span><br>Gathered ${currentDorks.length} security report leads.`;
+
+                if (category === 'pages' || category === 'all') buildMap(target);
+            } catch (e) {
+                clearInterval(interval);
+                logText.innerHTML = `<span style="color:#ff0000">ERROR_OCCURRED</span><br>Search interrupted.`;
+            } finally {
+                btn.innerText = 'Start Search Scan';
+                btn.disabled = false;
+            }
+        }
+
+        function displayResults() {
+            const grid = document.getElementById('resultsGrid');
+            grid.innerHTML = currentDorks.map((item, i) => `
+                <div class="query-card fade-in" style="border-left-color: var(--accent-green); background: rgba(16, 185, 129, 0.05);">
+                    <div style="font-size: 0.65rem; color: var(--accent-green); font-weight: 700; letter-spacing: 1px;">INTEL_VECTOR_#${i + 1}</div>
+                    <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin-top: 8px;">${item.query}</div>
+                    <button class="btn-small-blue" style="margin-top: 12px; background: transparent; border: 1px solid var(--accent-green); color: var(--accent-green);" onclick="window.open('${item.url}', '_blank')">Access Intel</button>
+                </div>
+            `).join('');
+        }
+
+        async function buildMap(target) {
+            const mapContainer = document.getElementById('attackMap');
+            mapContainer.innerHTML = '<div style="padding: 2rem; text-align: center; font-family: monospace;">[MAPPING_ACTIVE_CHANNELS...]</div>';
+            const data = await fetch('/get-attack-map', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ target }) }).then(r => r.json());
+            let html = `<div class="visual-graph"><div class="node-root">${data.nodes[0].label}</div><div class="nodes-children">`;
+            data.links.forEach((link, i) => {
+                html += `<div class="node-sub fade-in" style="animation-delay: ${i * 0.05}s;">${link.target}</div>`;
+            });
+            mapContainer.innerHTML = html + '</div></div>';
+        }
+
+        async function downloadReport() {
+            if (!currentDorks.length) return alert("Run a scan first.");
+            const res = await fetch('/generate-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ target: sessionTarget, results: currentDorks }) });
+            const blob = await res.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `Security_Brief_${sessionTarget}.pdf`; a.click();
+        }
+
+        async function ripMetadata() {
+            const url = document.getElementById('metaUrl').value;
+            const res = await fetch('/rip-meta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) }).then(r => r.json());
+            const display = document.getElementById('metaResults');
+            if (res.success && Object.keys(res.metadata).length) {
+                display.innerHTML = '<ul style="list-style:none">' + Object.entries(res.metadata).map(([k, v]) => `<li>[+] ${k}: ${v}</li>`).join('') + '</ul>';
+            } else display.innerHTML = '[-] NO_METADATA_FOUND';
+        }
+
+        async function checkBucket() {
+            const url = document.getElementById('bucketUrl').value;
+            const res = await fetch('/check-bucket', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) }).then(r => r.json());
+            document.getElementById('bucketResults').innerHTML = `<span style="font-weight:800; color:${res.status === 'PUBLIC' ? '#ef4444' : '#00ff00'}">[${res.status}_ACCESS]</span>`;
+        }
+
+        function saveToHistory(target, category) {
+            const history = JSON.parse(localStorage.getItem('dork_hist_v8') || '[]');
+            history.unshift({ target, category, date: new Date().toLocaleTimeString() });
+            localStorage.setItem('dork_hist_v8', JSON.stringify(history.slice(0, 10)));
+        }
+
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('dork_hist_v8') || '[]');
+            document.getElementById('historyList').innerHTML = history.length ? history.map(item => `<div style="padding: 1rem; border-bottom: 1px solid rgba(0,242,255,0.05); font-family: monospace;">[+] <strong>${item.target}</strong> :: ${item.category} <span style="float: right;">${item.date}</span></div>`).join('') : 'VOID.';
+        }
+    </script>
+</body>
+
+</html>

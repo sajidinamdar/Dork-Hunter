@@ -1,0 +1,7 @@
+google-generativeai
+requests
+ExifRead
+PyPDF2
+PySocks
+stem
+fpdf2
